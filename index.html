@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21152d">
+<title>For Janine ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --ink:#fff8f2;
+  --muted:#d9cbdc;
+  --pink:#ffb7c9;
+  --peach:#ffd5b8;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 10%,#563454 0,transparent 38%),
+    radial-gradient(ellipse at 85% 80%,#37305f 0,transparent 42%),
+    linear-gradient(145deg,#171322,#29203b 55%,#171322);
+  overflow-x:hidden;
+}
+
+.grain {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 12px 2px white;
+}
+
+.wrap {
+  width:min(920px,92%);
+  margin:auto;
+  position:relative;
+}
+
+header {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:72px 0 55px;
+}
+
+.eyebrow {
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  font-size:.68rem;
+  color:var(--pink);
+  font-weight:700;
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+h1 {
+  font-size:clamp(3.4rem,10vw,7.3rem);
+  line-height:.98;
+  margin:24px 0 20px;
+  letter-spacing:-.055em;
+}
+
+h1 em {
+  color:var(--pink);
+  font-weight:500;
+}
+
+.intro {
+  max-width:530px;
+  margin:auto;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.85;
+}
+
+.date {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:30px;
+  padding:11px 17px;
+  border:1px solid #ffffff2b;
+  border-radius:99px;
+  color:#f5dce8;
+  background:#ffffff0b;
+  font-size:.78rem;
+  letter-spacing:.08em;
+}
+
+.scroll {
+  margin-top:58px;
+  color:#bdaec7;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  animation:bob 2s infinite;
+}
+
+@keyframes bob {
+  50% { transform:translateY(7px); }
+}
+
+section { padding:65px 0; }
+
+.section-kicker {
+  color:var(--pink);
+  font-size:.7rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+h2 {
+  font-size:clamp(2.3rem,6vw,4rem);
+  line-height:1.08;
+  margin:13px 0 18px;
+}
+
+.lead {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:620px;
+}
+
+.glass {
+  border:1px solid #ffffff24;
+  background:linear-gradient(135deg,#ffffff12,#ffffff06);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+  padding:clamp(24px,5vw,45px);
+  box-shadow:0 25px 80px #09061155;
+}
+
+.note {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.15rem,3vw,1.55rem);
+  line-height:1.8;
+  color:#fff1f3;
+}
+
+.accent {
+  color:var(--pink);
+  font-style:italic;
+}
+
+.divider {
+  height:1px;
+  background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+  margin:28px 0;
+}
+
+.constellation {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:30px;
+}
+
+.wish {
+  min-height:145px;
+  padding:20px;
+  border:1px solid #ffffff20;
+  border-radius:20px;
+  background:#ffffff09;
+}
+
+.symbol { font-size:1.45rem; }
+
+.wish h3 {
+  font-size:.93rem;
+  margin:13px 0 7px;
+}
+
+.wish p {
+  font-size:.8rem;
+  line-height:1.6;
+  color:#cfc1d4;
+  margin:0;
+}
+
+.surprise {
+  text-align:center;
+  padding:35px 0 100px;
+}
+
+button {
+  font:inherit;
+  border:0;
+  cursor:pointer;
+}
+
+.open-btn {
+  margin-top:18px;
+  padding:15px 23px;
+  border-radius:99px;
+  color:#2b1b31;
+  background:linear-gradient(110deg,var(--pink),var(--peach));
+  font-weight:700;
+  box-shadow:0 9px 30px #ffb7c933;
+  transition:.25s;
+}
+
+.open-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 14px 38px #ffb7c955;
+}
+
+.open-btn:disabled {
+  opacity:.85;
+  cursor:default;
+}
+
+.hidden-message {
+  display:none;
+  margin:28px auto 0;
+  max-width:620px;
+  text-align:left;
+  animation:appear .7s ease both;
+}
+
+.hidden-message.show { display:block; }
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(15px); }
+  to { opacity:1;transform:none; }
+}
+
+.signature {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--pink);
+  font-size:1.3rem;
+  margin-top:24px;
+}
+
+footer {
+  text-align:center;
+  padding:0 0 38px;
+  color:#a99ab2;
+  font-size:.72rem;
+  letter-spacing:.08em;
+}
+
+.heart {
+  display:inline-block;
+  color:#ff9db9;
+  animation:beat 1.4s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.25); }
+}
+
+.confetti {
+  position:fixed;
+  top:-15px;
+  width:8px;
+  height:12px;
+  z-index:10;
+  pointer-events:none;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:620px) {
+  .constellation { grid-template-columns:1fr; }
+  .wish { min-height:auto; }
+  header { padding-top:55px; }
+  .glass { border-radius:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">a tiny universe, made just for you</div>
+
+    <h1>
+      HAPPY<br>
+      BIRTHDAY <em>JANINE!</em>
+    </h1>
+
+    <p class="intro">
+      Gihimo ko ni para kiligon ka ayyy
+      WHAGSGAHAHAHAHAHA. Kuan bitaw,
+      just to remind you how special you are. ♡
+    </p>
+
+    <div class="date">
+      ✦ &nbsp; NOVEMBER 28, 2026 &nbsp; ✦
+    </div>
+
+    <div class="scroll">there is more below ↓</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="section-kicker">01 / a birthday note</div>
+
+  <h2>
+    For the girl<br>
+    who makes my days brighter.
+  </h2>
+
+  <div class="glass">
+    <div class="note">
+
+      Happy birthday, lablabbb 🫶 ♡
+
+      <br><br>
+
+      Happiest birthday to you luvvv!
+      I hope today brings you so much happiness,
+      genuine smiles, and beautiful memories
+      that you will always remember.
+
+      <br><br>
+
+      You know, it's funny how someone can come
+      into your life unexpectedly and somehow
+      make your days a little more exciting.
+
+      <span class="accent">
+        I'm really glad nga nagkaila ta janineee 🥹.
+      </span>
+
+      I enjoy our conversations, our random moments,
+      and even the little things that might seem
+      ordinary but somehow make me smile.
+
+      <br><br>
+
+      I know we still have a lot to learn about each
+      other, and I am looking forward to that.
+      I want to know more about your favorite things,
+      your little habits, your dreams, and even the
+      random thoughts that cross your mind.
+
+      I hope you never feel like you have to pretend
+      to be someone else around me. Just be yourself
+      because that's the person I want to get to know.
+
+      <br><br>
+
+      For your special day, I wish you nothing but
+      good things. I hope you achieve the dreams
+      you've been working hard for, meet people
+      who bring genuine happiness into your life,
+      and experience the kind of love and kindness
+      you truly deserve.
+
+      Deserve kaayo nimo tanan nga nindot sa kalibutan.
+
+      <br><br>
+
+      And please, always take care of yourself,
+      okay? I hope you give yourself enough rest,
+      appreciate your little achievements, and
+      remember that you're doing better than you think.
+
+      <br><br>
+
+      I may not know what the future holds, but
+      I'm happy that our paths crossed. Hopefully,
+      this is just the beginning of more beautiful
+      memories, more laughter, more random
+      conversations, and more reasons to make
+      each other smile.
+
+      <br><br>
+
+      Enjoy your day to the fullest, my luvvv.
+      Eat lots of good food, take lots of pictures,
+      and smile as much as you can because today
+      is all about you.
+
+      <br><br>
+
+
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="lead">
+      Once again, happy birthday, lablab!
+      I'm really happy you were born, and even
+      happier that I got to meet you.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-kicker">02 / little wishes for you</div>
+
+  <h2>
+    Three things I hope<br>
+    this year brings.
+  </h2>
+
+  <div class="constellation">
+
+    <article class="wish">
+      <div class="symbol">☾</div>
+      <h3>Soft days</h3>
+      <p>
+        May life be kinder to you, especially on
+        the days when things feel a little too heavy.
+      </p>
+    </article>
+
+    <article class="wish">
+      <div class="symbol">✧</div>
+      <h3>Big dreams</h3>
+      <p>
+        May you find the courage and opportunities
+        to become everything you have been hoping to be.
+      </p>
+    </article>
+
+    <article class="wish">
+      <div class="symbol">♡</div>
+      <h3>Real happiness</h3>
+      <p>
+        May you always feel appreciated, understood,
+        celebrated, and loved in the ways you deserve.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="surprise">
+
+  <div class="section-kicker">03 / one last little thing</div>
+
+  <h2>
+    Wait... I have<br>
+    one more thing for you.
+  </h2>
+
+  <p class="lead" style="margin:0 auto">
+    Before you go, lablab, there's something
+    I want you to read. ♡
+  </p>
+
+  <button class="open-btn" id="openBtn" onclick="reveal()">
+    PISLITA KO UG ISOG KA 😛😛 ♡
+  </button>
+
+  <div class="hidden-message glass" id="message">
+
+    <div class="section-kicker">
+      a little secret for you
+    </div>
+
+    <div class="note" style="margin-top:15px">
+
+      Hiiii, Janineee! HAHAHAHA. 🥹
+
+      <br><br>
+
+      If you're reading this, then imo jud gi pislit WHAHSHSHAHAHAAH
+      Anyway, I just want to say that
+      I hope I can make you smile, even in the
+      smallest ways.
+
+      <br><br>
+
+      I know we're still getting to know each other,
+      but I'm genuinely excited to discover more
+      about you.
+
+      And who knows? Maybe someday, ma asawa na tika 🥰🥰
+
+      <span class="accent">
+        AYYY HAHAHAHA.
+      </span>
+
+      <br><br>
+
+      For now, enjoy your special day and remember
+      that someone here is very happy to have you around.
+
+      <br><br>
+
+      Amping always, lablab.
+      Stay pretty, stay happy, and never stop being you.
+
+      <br><br>
+
+      <span class="accent">
+        Lastly... sana ako na ang favorite notification nimo. 🥰
+      </span>
+
+    </div>
+
+    <div class="signature">
+      Happy birthday, luvvv! ♡
+    </div>
+
+    <p style="color:#bfaec8;font-size:.8rem;margin-top:20px">
+      — your not-so-secret admirer
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  MADE WITH <span class="heart">♥</span>
+  & A LITTLE BIT OF COURAGE · 28.11.26
+</footer>
+
+<script>
+
+// Create the stars
+const starField = document.getElementById('stars');
+
+for(let i=0; i<65; i++) {
+  const s = document.createElement('i');
+  s.className = 'star';
+
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.opacity = (.2+Math.random()*.7).toFixed(2);
+
+  const size = 1+Math.random()*2.5;
+  s.style.width = size+'px';
+  s.style.height = size+'px';
+
+  starField.appendChild(s);
+}
+
+// Surprise button
+function reveal() {
+
+  const box = document.getElementById('message');
+  const button = document.getElementById('openBtn');
+
+  if(!box || !button) return;
+
+  // Reveal the hidden letter
+  box.classList.add('show');
+
+  // Change button text
+  button.textContent = 'You found my little secret! ♡';
+  button.disabled = true;
+
+  // Birthday confetti
+  for(let i=0; i<65; i++) {
+
+    const c = document.createElement('i');
+    c.className = 'confetti';
+
+    c.style.left = Math.random()*100+'vw';
+
+    c.style.background = [
+      '#ffb7c9',
+      '#ffd5b8',
+      '#c9b6ff',
+      '#fff1c7'
+    ][Math.floor(Math.random()*4)];
+
+    c.style.animationDelay = Math.random()*1.2+'s';
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 5000);
+  }
+
+  // Scroll to the surprise
+  setTimeout(() => {
+    box.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  }, 100);
+}
+
+</script>
+
+</body>
+</html>
